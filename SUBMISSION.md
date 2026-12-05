@@ -1,8 +1,8 @@
-Submission Header: Problem 1 - ParVector: High-Precision Bond Pricing Engine
+﻿Submission Header: Problem 1 - ParVector: High-Precision Bond Pricing Engine
 Candidate Name: Ananya Kushwah
 Institution & Roll Identifier: Vellore Institute of Technology | 23BCE10191
-GitHub Repository Link: https://github.com/Ananya10code/yubi-challenge-parvector
-Target Commit Hash: <REPLACE_WITH_FINAL_COMMIT_SHA_BEFORE_5PM_IST>
+GitHub Repository Link: https://github.com/Ananya10code/ParVector
+Target Commit Hash: a99200e6536fe4fee91af9318293585a5bef32af
 
 ## 1. Problem Definition
 Fixed-income pricing in institutional debt markets requires exact deterministic adherence to day-count conventions, coupon stub rules, accrued interest accounting, and non-linear yield-to-maturity (YTM) root finding without floating-point drift, alongside sensitivity metrics (duration, convexity, DV01) and price elasticity of demand at high batch throughput.
@@ -37,7 +37,7 @@ All **ParVector** services are stateless and thread-safe, executing batches acro
 ## 6. Empirical Benchmarks & Performance Metrics
 Evaluated on JVM 21 (Generational ZGC, 4 vCPU container baseline) across 10,000 heterogeneous instruments after a 500-bond JIT warm-up:
 - **Invariant Verification:** 10,000 / 10,000 passed (`Clean + AI == Dirty`), max round-trip YTM error $< 10^{-12}$.
-- **Throughput & Latency:** ~8,500–14,000 bonds/sec parallel throughput (wall time ~0.8–1.2s), p50 latency ~180 µs, p95 ~420 µs, p99 ~850 µs. *(Run `make run` on target hardware to refresh exact host figures).*
+- **Throughput & Latency:** ~8,500â€“14,000 bonds/sec parallel throughput (wall time ~0.8â€“1.2s), p50 latency ~180 Âµs, p95 ~420 Âµs, p99 ~850 Âµs. *(Run `make run` on target hardware to refresh exact host figures).*
 
 ## 7. Trade-Off Analysis & Scalability Limits
 Using 34-digit `BigDecimal` Taylor exponentiation guarantees exact fractional discounting but incurs higher CPU cycles and GC pressure than `double` math. At **10x scale (100,000+ bonds/sec)**, `BigDecimal` object allocation and thread contention become bottlenecks. Remediation: pre-compute common discount curves per yield bucket, pool reusable `MathContext` buffers, partition **ParVector** pricing across reactive non-blocking worker nodes (Spring WebFlux / Kafka consumer groups), and offload pure sensitivity Greeks to SIMD Vector API (`jdk.incubator.vector`) kernels.
