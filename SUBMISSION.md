@@ -2,7 +2,9 @@
 
 Candidate Name: Ananya Kushwah
 
-Institution & Roll Identifier: Vellore Institute of Technology | 23BCE10191
+Registration Number: 23BCE10191
+
+Institution : Vellore Institute of Technology 
 
 GitHub Repository Link: https://github.com/Ananya10code/ParVector
 
