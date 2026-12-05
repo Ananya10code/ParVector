@@ -8,7 +8,7 @@ Institution : Vellore Institute of Technology
 
 GitHub Repository Link: https://github.com/Ananya10code/ParVector
 
-Target Commit Hash: d3855a8
+Target Commit Hash: c66bbaed6b85b6cb8512e13c49c47031b5d1c0b9
 ## 1. Problem Definition
 Fixed-income pricing in institutional debt markets requires exact deterministic adherence to day-count conventions, coupon stub rules, accrued interest accounting, and non-linear yield-to-maturity (YTM) root finding without floating-point drift, alongside sensitivity metrics (duration, convexity, DV01) and price elasticity of demand at high batch throughput.
 
