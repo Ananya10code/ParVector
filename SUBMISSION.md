@@ -45,3 +45,4 @@ Using 34-digit `BigDecimal` Taylor exponentiation guarantees exact fractional di
 ## 8. AI Assistance Audit Log (Mandatory)
 **Tools Used:** Gemini (architecture, mathematical verification, and Java 21 scaffolding).
 **Flawed Logic Diagnosed & Fixed:** Initial AI-generated discounting relied on `BigDecimal.pow(int)`, which threw `ArithmeticException` whenever stub coupon periods produced non-integer exponents ($t_i \cdot f$). Falling back to `Math.pow(double, double)` degraded precision below the $10^{-10}$ round-trip invariant on 30-year instruments. **Fix:** Implemented `BondPricingEngine.powDecimal()` combining exact integer `BigDecimal.pow` fast-paths with argument-reduced `DECIMAL128` Taylor-series `ln` and `exp` evaluation for fractional exponents.
+
